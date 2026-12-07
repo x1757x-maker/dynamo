@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Динамо Україна — нове відео</title>
+<meta property="og:title" content="Динамо Україна — нове відео на YouTube">
+<style>
+html,body{margin:0;height:100%;background:#0b1e55;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box;background:radial-gradient(circle at 50% 40%,#1b3c9a,#0b1e55 70%)}
+h1{margin:0 0 6px;font-size:30px;letter-spacing:1px;color:#ffd84a;text-transform:uppercase}
+p{margin:0 0 28px;opacity:.85}
+a{display:block;width:100%;max-width:320px;margin:8px auto;padding:15px;border-radius:14px;text-decoration:none;font-weight:700;font-size:17px}
+.y{background:linear-gradient(#ffde5c,#e8a516);color:#12348c}
+.b{border:1px solid rgba(255,255,255,.35);color:#fff}
+</style>
+</head>
+<body>
+<h1>Динамо Україна</h1>
+<p>Відкриваємо нове відео…</p>
+<a class="y" id="app" href="#">▶ Відкрити в YouTube</a>
+<a class="b" id="web" href="#">Відкрити в браузері</a>
+<script>
+// Щоб змінити відео — заміни лише ID нижче
+var ID = "q7cgFpyTXGk";
+var web = "https://www.youtube.com/watch?v=" + ID;
+var ua = navigator.userAgent || "";
+var app = /android/i.test(ua)
+  ? "intent://www.youtube.com/watch?v=" + ID + "#Intent;package=com.google.android.youtube;scheme=https;S.browser_fallback_url=" + encodeURIComponent(web) + ";end"
+  : /iphone|ipad|ipod/i.test(ua) ? "youtube://www.youtube.com/watch?v=" + ID : web;
+document.getElementById("app").href = app;
+document.getElementById("web").href = web;
+location.href = app;
+setTimeout(function(){ if (!document.hidden) location.href = web; }, 1800);
+</script>
+</body>
+</html>
