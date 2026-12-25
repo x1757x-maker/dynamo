@@ -27,7 +27,7 @@ var web = "https://www.youtube.com/watch?v=" + ID;
 var ua = navigator.userAgent || "";
 var app = /android/i.test(ua)
   ? "intent://www.youtube.com/watch?v=" + ID + "#Intent;package=com.google.android.youtube;scheme=https;S.browser_fallback_url=" + encodeURIComponent(web) + ";end"
-  : /iphone|ipad|ipod/i.test(ua) ? "youtube://www.youtube.com/watch?v=" + ID : web;
+  : /iphone|ipad|ipod/i.test(ua) && /Instagram|FBAN|FBAV/.test(ua) ? "youtube://www.youtube.com/watch?v=" + ID : web;
 document.getElementById("app").href = app;
 document.getElementById("web").href = web;
 location.href = app;
